@@ -1,10 +1,43 @@
-# Iris Flower Classification - Practice 2
+# Iris Flower Classification
 
 **Group members**: Muhammad Tahir
 **Course**: Software Development Oriented to Machine Learning
-**Task**: Project Structure, Training, and Visualization
+**Task**: Final bimester project — structure, training, visualisation, documentation, and an interactive deployed demo
 **Dataset**: Iris (Fisher, 1936) — 150 samples, 3 species, 4 features
 **Model**: Logistic Regression (scikit-learn)
+
+## 🚀 Interactive Demo (Practice 4)
+
+**Live demo:** https://huggingface.co/spaces/Teri007/iris-classification
+
+The demo is an interactive **Gradio** app (`app.py`) with three sections, shown as tabs:
+
+- **Explore data** — shows the first rows of the dataset and a scatter plot of petal length vs petal width, coloured by species.
+- **Train** — sliders for the test-size split and the number of iterations; trains the model and reports train and test accuracy.
+- **Evaluate & predict** — evaluates on the test set (accuracy + confusion matrix) and predicts the species of a single flower from four measurements you type in.
+
+`app.py` imports `Dataset` from `src/dataset.py` and `Model` from `src/model.py`, so the demo reuses the exact same data and model code — there is no duplication. The Iris data loads straight from scikit-learn, so a user never has to download or prepare any data.
+
+### Run the demo locally
+
+```bash
+uv sync
+uv run python app.py
+```
+
+Then open the local URL it prints (http://127.0.0.1:7860).
+
+### Deployment
+
+The demo is deployed for free on **Hugging Face Spaces**:
+**https://huggingface.co/spaces/Teri007/iris-classification**
+
+Hugging Face now requires a paid plan for server-side Gradio Spaces, so the public
+version is deployed as a self-contained **browser build** that runs the same three
+sections directly in the browser through **Pyodide** (scikit-learn, pandas and
+matplotlib run client-side, using the same `Dataset` and `Model` classes, so the
+results match running `app.py` locally). The deployed source is the `index.html`
+file in the Space.
 
 ## 📖 Documentation website
 
